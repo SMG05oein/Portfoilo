@@ -91,26 +91,11 @@ const ActivityPage = ({ category, title, subtitle }) => {
               </div>
             </div>
 
-            {/* Tag Pills - Horizontal Scrollable */}
+            {/* Tag Pills - Wrapped */}
             <div 
-              className="tag-scroll-container d-flex gap-2 mb-2" 
-              style={{ 
-                overflowX: 'auto', 
-                whiteSpace: 'nowrap', 
-                padding: '0.5rem 0.2rem',
-                scrollbarWidth: 'none', /* Firefox */
-                msOverflowStyle: 'none', /* IE/Edge */
-                WebkitOverflowScrolling: 'touch',
-                justifyContent: tags.length > 8 ? 'flex-start' : 'center'
-              }}
+              className="tag-filter-container d-flex flex-wrap justify-content-center gap-2 mb-2" 
+              style={{ padding: '0.5rem 0.2rem' }}
             >
-              <style>
-                {`
-                  .tag-scroll-container::-webkit-scrollbar {
-                    display: none; /* Chrome, Safari, Opera */
-                  }
-                `}
-              </style>
               {tags.map((tag) => {
                 const isSelected = tag === 'All' ? selectedTags.length === 0 : selectedTags.includes(tag);
                 return (

@@ -15,10 +15,10 @@ export const personalInfo = {
 
 export const skills = {
   frontend: [
-    { name: "React", level: 90 },
-    { name: "TypeScript", level: 85 },
     { name: "JavaScript (ES6+)", level: 90 },
-    { name: "Tailwind CSS / Bootstrap", level: 85 },
+    { name: "React", level: 90 },
+    { name: "Bootstrap / CSS3", level: 85 },
+    { name: "TypeScript", level: 70 },
     { name: "jQuery", level: 80 }
   ],
   backend: [
@@ -81,17 +81,17 @@ export const projects = [
     period: "2026.07 ~",
     description: "구글 폼·엑셀·파일로 흩어져 있던 출퇴근과 근태를 대체하기 위해, 아르바이트 현장에서 직접 만들어 도입한 근무관리 웹앱입니다. 직원은 자신의 근무 기록을 바로 확인하고, 관리자는 주간 배치·급여·근무지를 한곳에서 다룹니다.",
     image: "/images/noran_attendance.png",
-    technologies: ["React 19", "Vite", "Zustand", "Bootstrap", "Spring Boot", "Java 21", "Spring Security / JWT", "MySQL", "PWA", "Netlify", "Linux"],
+    technologies: ["React 19", "Vite", "Zustand", "Bootstrap", "Spring Boot", "Java 21", "Spring Security / JWT", "MySQL", "PWA", "OCI", "Linux"],
     badge: "현장 도입",
     badgeType: "secondary",
     role: "풀스택 개발 (기획·프론트엔드·백엔드)",
     links: [
-      { name: "서비스", url: "https://dwaeji.kr/login" }
+      { name: "서비스", url: "https://dwaeji.xyz" }
     ],
     detailedAnalysis: {
       background: "노란돼지의 출퇴근과 근태는 구글 폼, 엑셀, 파일 시스템에 나뉘어 관리되고 있었습니다. 아르바이트로 일하면서 근무를 기록해도 구글 폼 설문 결과에는 접근할 수 없어, 내가 기록을 남겼는지조차 확인할 수 없었습니다. 그 불편에서 직원이 자신의 근무를 직접 조회하고 신청부터 기록까지 한곳에서 이어지는 시스템을 만들어야겠다고 생각했습니다. 도입을 위해 팀장님과 상의한 뒤, 직원 화면만이 아니라 주간 배치·직원·근무 기록·급여·근무지를 다루는 관리자 기능까지 함께 넣었습니다.",
-      architecture: "프론트엔드는 React 19, Vite, Zustand, Axios로 구성하고 Netlify에 배포했습니다. 백엔드 API와 MySQL은 리눅스 서버에서 Spring Boot 4 / Java 21로 운영하며, JWT 무상태 인증으로 직원과 관리자 권한을 나눕니다. Netlify의 `/api` 요청은 리눅스 서버로 프록시됩니다. 직원은 월간 캘린더·근무 기록·근무 신청·마이페이지를, 관리자는 주간 배치·직원·기록·급여·근무지 화면을 사용합니다. 홈 화면에 추가할 수 있는 PWA로도 동작합니다.",
-      techDetails: "계좌 등 개인정보는 AES로 저장하고, 근무 기록과 급여는 Apache POI로 엑셀을 내려받거나 대조할 수 있게 했습니다. 근무지 등록에는 다음 주소 검색을, 캘린더에는 공휴일 데이터를 붙였습니다. 운영용 개발자 대시보드에서는 IP 허용 목록과 메일 OTP, 트래픽 조회, 점검 모드, Netlify 배포·롤백을 다룹니다."
+      architecture: "프론트엔드는 React 19, Vite, Zustand, Axios로 구성했습니다. 초기에는 Netlify 등 외부 호스팅을 검토·사용했으나, 이후 Oracle Cloud(OCI)로 이전하여 현재는 동일 OCI 서버에 프론트엔드·Spring Boot 4 / Java 21 API·MySQL을 함께 운영합니다. JWT 무상태 인증으로 직원과 관리자 권한을 나눕니다. 직원은 월간 캘린더·근무 기록·근무 신청·마이페이지를, 관리자는 주간 배치·직원·기록·급여·근무지 화면을 사용합니다. 홈 화면에 추가할 수 있는 PWA로도 동작합니다.",
+      techDetails: "계좌번호(user_account_number)는 AES로 암호화하여 저장하고(전화번호·생년월일·이메일은 평문 관리), Apache POI를 통해 근무 기록과 급여 엑셀 대조 및 다운로드를 자동화했습니다. 인증은 보안을 위해 JWT Access 토큰 유효시간을 20분으로 제한하고 Refresh Rotation을 적용했으며, API 429(요청 과다) 발생 시 자동 로그아웃되지 않도록 예외 처리하여 네트워크 불안정 시의 사용자 경험을 보호했습니다. 또한 매장 운영 룰을 반영해 피크타임(16:00~20:00) 기준 오픈/마감조 자동 판별 로직을 설계했습니다. 운영용 개발자 대시보드에서는 IP 허용 목록, 메일 OTP, 트래픽 조회, 점검 모드, 테스트 서버 배포(deploy-test.sh)를 다루며, 운영 배포·재기동은 OCI 서버 SSH에서 직접 수행합니다."
     }
   },
   {

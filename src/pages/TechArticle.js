@@ -56,30 +56,32 @@ const TechArticle = () => {
         <div className="row justify-content-center mt-3">
           <div className="col-12 col-lg-9">
             <div className="glass-panel p-4 p-md-5 markdown-body" style={{ borderRadius: '16px', background: 'var(--color-surface)' }}>
-              <div style={{
-                borderLeft: '4px solid var(--color-primary)',
-                background: 'var(--color-tint)',
-                padding: '1rem 1.5rem',
-                marginBottom: '2rem',
-                borderRadius: '0 8px 8px 0',
-                fontSize: '0.95rem',
-                color: 'var(--color-text-muted)'
-              }}>
-                <strong>Author's Note:</strong> 본 아티클은 제가 학습한 이론 또는 실무 경험을 바탕으로 핵심 내용을 직접 분석하고 구조화하여 정리한 기록입니다.
-              </div>
+              {!article.content.includes("Author's Note") && (
+                <div style={{
+                  borderLeft: '4px solid var(--color-primary)',
+                  background: 'var(--color-tint)',
+                  padding: '1rem 1.5rem',
+                  marginBottom: '2rem',
+                  borderRadius: '0 8px 8px 0',
+                  fontSize: '0.95rem',
+                  color: 'var(--color-text-muted)'
+                }}>
+                  <strong>Author's Note:</strong> 본 아티클은 제가 학습한 이론 또는 실무 경험을 바탕으로 핵심 내용을 직접 분석하고 구조화하여 정리한 기록입니다.
+                </div>
+              )}
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{
                   h2: ({ node, children, ...props }) => (
-                    <h2 style={{ color: 'var(--color-primary)', marginTop: '2.5rem', borderBottom: '1px solid var(--color-border)', paddingBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }} {...props}>
-                      <FaHashtag size="1.2rem" style={{ opacity: 0.6 }} />
-                      {children}
+                    <h2 style={{ color: 'var(--color-primary)', marginTop: '2.5rem', borderBottom: '1px solid var(--color-border)', paddingBottom: '0.5rem', display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }} {...props}>
+                      <FaHashtag size="1.1rem" style={{ opacity: 0.6, flexShrink: 0, marginTop: '0.35rem' }} />
+                      <span>{children}</span>
                     </h2>
                   ),
                   h3: ({ node, children, ...props }) => (
-                    <h3 style={{ color: 'var(--color-secondary)', marginTop: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }} {...props}>
-                      <FaChevronRight size="1rem" style={{ color: 'var(--color-primary)' }} />
-                      {children}
+                    <h3 style={{ color: 'var(--color-secondary)', marginTop: '1.5rem', display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }} {...props}>
+                      <FaChevronRight size="0.95rem" style={{ color: 'var(--color-primary)', flexShrink: 0, marginTop: '0.3rem' }} />
+                      <span>{children}</span>
                     </h3>
                   ),
                   p: ({ node, ...props }) => <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: 'var(--color-text-main)' }} {...props} />,

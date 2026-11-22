@@ -30,7 +30,7 @@ const Home = () => {
       period: '2026.07 ~',
       role: '노란돼지 근무·급여 관리 시스템 구축 & 현장 도입',
       org: '자체 기획 / 현장 도입 프로젝트',
-      desc: 'React 19 + Spring Boot 풀스택 아키텍처, PWA 구현 및 리눅스 서버 직접 배포/운영'
+      desc: 'React 19 + Spring Boot 풀스택, PWA, OCI에 Front·API·DB 통합 배포/운영'
     },
     {
       period: '2026.04 ~ 2026.07',
@@ -188,18 +188,20 @@ const Home = () => {
                     <Link to={`/projects/${project.id}`} className="card-btn-detail">
                       분석 상세 보기
                     </Link>
-                    {project.links && project.links.map((link, idx) => (
-                      <a
-                        key={idx}
-                        href={link.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="card-icon-link"
-                        title={link.name}
-                      >
-                        <FaExternalLinkAlt size={14} />
-                      </a>
-                    ))}
+                    <div className="card-external-links">
+                      {project.links && project.links.map((link, idx) => (
+                        <a
+                          key={idx}
+                          href={link.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="card-icon-link"
+                          title={link.name}
+                        >
+                          <FaExternalLinkAlt size={13} />
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>

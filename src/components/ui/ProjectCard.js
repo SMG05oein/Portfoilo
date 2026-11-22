@@ -68,14 +68,6 @@ const ProjectCard = ({ project }) => {
   return (
     <div className="project-card glass-panel">
       <Link to={`/projects/${project.id}`} className="project-preview-container d-block" style={{ textDecoration: 'none' }}>
-        {project.badge && (
-          <div className={`project-badge badge-${project.badgeType}`}>
-            {project.badgeType === 'accent' && <FaTrophy style={{ marginRight: '4px', verticalAlign: 'text-bottom' }} />}
-            {project.badgeType === 'primary' && <FaMedal style={{ marginRight: '4px', verticalAlign: 'text-bottom' }} />}
-            {project.badge}
-          </div>
-        )}
-
         <div className="tech-window-mockup">
           <div className="tech-window-header">
             <div className="window-dots">
@@ -94,17 +86,22 @@ const ProjectCard = ({ project }) => {
             </div>
             <div className="tech-window-info">
               <span className="tech-window-category">{meta.label}</span>
-              <div className="tech-window-stack-tags">
-                {project.technologies.slice(0, 3).map((t, idx) => (
-                  <span key={idx} className="window-stack-item">{t}</span>
-                ))}
-              </div>
+              {project.role && (
+                <span className="tech-window-role">{project.role}</span>
+              )}
             </div>
           </div>
         </div>
       </Link>
 
       <div className="project-content">
+        {project.badge && (
+          <div className={`project-badge badge-${project.badgeType}`}>
+            {project.badgeType === 'accent' && <FaTrophy style={{ marginRight: '4px', verticalAlign: 'text-bottom' }} />}
+            {project.badgeType === 'primary' && <FaMedal style={{ marginRight: '4px', verticalAlign: 'text-bottom' }} />}
+            {project.badge}
+          </div>
+        )}
         <Link to={`/projects/${project.id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
           <h3 className="project-title">{project.title}</h3>
         </Link>

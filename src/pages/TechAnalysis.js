@@ -50,26 +50,11 @@ const TechAnalysis = () => {
             </div>
           </div>
 
-          {/* Category Pills - Horizontal Scrollable */}
+          {/* Category Pills - Wrapped */}
           <div 
-            className="tag-scroll-container d-flex gap-2 mb-2" 
-            style={{ 
-              overflowX: 'auto', 
-              whiteSpace: 'nowrap', 
-              padding: '0.5rem 0.2rem',
-              scrollbarWidth: 'none',
-              msOverflowStyle: 'none',
-              WebkitOverflowScrolling: 'touch',
-              justifyContent: categories.length > 6 ? 'flex-start' : 'center'
-            }}
+            className="tag-filter-container d-flex flex-wrap justify-content-center gap-2 mb-2" 
+            style={{ padding: '0.5rem 0.2rem' }}
           >
-            <style>
-              {`
-                .tag-scroll-container::-webkit-scrollbar {
-                  display: none;
-                }
-              `}
-            </style>
             {categories.map((cat) => {
               const isSelected = selectedCategory === cat;
               return (

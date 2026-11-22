@@ -103,11 +103,10 @@ const Navigation = () => {
           </form>
           <button 
             onClick={toggleTheme} 
-            className="theme-toggle-btn ms-3 d-flex align-items-center justify-content-center"
+            className="theme-toggle-btn ms-3"
             aria-label="Toggle Theme"
-            style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0.5rem' }}
           >
-            {theme === 'dark' ? <FaSun size={20} color="#fcd34d" /> : <FaMoon size={20} color="#4b5563" />}
+            {theme === 'dark' ? <FaSun size={18} color="#f59e0b" /> : <FaMoon size={18} color="#6366f1" />}
           </button>
         </div>
 
@@ -115,15 +114,15 @@ const Navigation = () => {
         <div className="d-flex d-md-none align-items-center">
           <button 
             onClick={toggleTheme} 
-            className="theme-toggle-btn me-3 d-flex align-items-center justify-content-center"
+            className="theme-toggle-btn me-2"
             aria-label="Toggle Theme"
-            style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0.5rem' }}
           >
-            {theme === 'dark' ? <FaSun size={20} color="#fcd34d" /> : <FaMoon size={20} color="#4b5563" />}
+            {theme === 'dark' ? <FaSun size={18} color="#f59e0b" /> : <FaMoon size={18} color="#6366f1" />}
           </button>
           <button 
             className="mobile-toggle"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Toggle Navigation Menu"
           >
             <span className={`hamburger ${isMenuOpen ? 'open' : ''}`}></span>
           </button>

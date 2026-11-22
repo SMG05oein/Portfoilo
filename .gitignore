@@ -24,3 +24,7 @@ yarn-error.log*
 
 .agents
 .cursor
+.idea
+*.suo
+*.ntvs*
+*.njsproj

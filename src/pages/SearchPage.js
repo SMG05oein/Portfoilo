@@ -5,9 +5,19 @@ import { projects } from '../data/portfolioData';
 import { FaSearch } from 'react-icons/fa';
 
 const SearchPage = () => {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get('q') || '';
+  const [inputValue, setInputValue] = useState(query);
   const [filteredProjects, setFilteredProjects] = useState([]);
+
+  useEffect(() => {
+    setInputValue(query);
+  }, [query]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSearchParams(inputValue.trim() ? { q: inputValue.trim() } : {});
+  };
 
   useEffect(() => {
     if (!query.trim()) {
@@ -36,9 +46,25 @@ const SearchPage = () => {
             <FaSearch className="me-3" style={{ color: 'var(--color-primary)', fontSize: '2.5rem' }} />
             통합 검색 결과
           </h1>
-          <p className="page-subtitle mx-auto">
-            "{query}"에 대한 검색 결과입니다.
+          <p className="page-subtitle mx-auto mb-4">
+            {query.trim() ? `"${query}"에 대한 검색 결과입니다.` : '프로젝트 제목, 설명, 기술 스택으로 검색할 수 있습니다.'}
           </p>
+          <form onSubmit={handleSubmit} className="d-flex justify-content-center">
+            <div style={{ position: 'relative', width: '100%', maxWidth: '500px' }}>
+              <input
+                type="text"
+                placeholder="프로젝트 검색... (예: React, CCTV, Spring)"
+                value={inputValue}
+                onChange={(e) => {
+                  setInputValue(e.target.value);
+                  setSearchParams(e.target.value.trim() ? { q: e.target.value } : {});
+                }}
+                className="glass-panel w-100"
+                style={{ padding: '0.8rem 1rem 0.8rem 3rem', borderRadius: '30px', color: 'var(--color-text-main)', border: '1px solid var(--color-border)', outline: 'none', background: 'var(--color-surface)' }}
+              />
+              <FaSearch style={{ position: 'absolute', left: '20px', top: '50%', transform: 'translateY(-50%)', color: 'var(--color-text-muted)' }} />
+            </div>
+          </form>
         </header>
 
         {query.trim() === '' ? (
