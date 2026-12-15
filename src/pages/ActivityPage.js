@@ -6,6 +6,7 @@ import { FaSearch } from 'react-icons/fa';
 const ActivityPage = ({ category, title, subtitle }) => {
   const [localQuery, setLocalQuery] = useState('');
   const [selectedTags, setSelectedTags] = useState([]);
+  const [showAllTags, setShowAllTags] = useState(false);
 
   // Filter by overall category (in-school vs extracurricular)
   const baseProjects = useMemo(() => projects.filter(p => p.category === category), [category]);
@@ -50,6 +51,7 @@ const ActivityPage = ({ category, title, subtitle }) => {
   React.useEffect(() => {
     setLocalQuery('');
     setSelectedTags([]);
+    setShowAllTags(false);
   }, [category]);
 
   const toggleTag = (tag) => {
@@ -96,7 +98,7 @@ const ActivityPage = ({ category, title, subtitle }) => {
               className="tag-filter-container d-flex flex-wrap justify-content-center gap-2 mb-2" 
               style={{ padding: '0.5rem 0.2rem' }}
             >
-              {tags.map((tag) => {
+              {tags.filter((tag, i) => showAllTags || i < 9 || selectedTags.includes(tag)).map((tag) => {
                 const isSelected = tag === 'All' ? selectedTags.length === 0 : selectedTags.includes(tag);
                 return (
                   <button
@@ -120,6 +122,15 @@ const ActivityPage = ({ category, title, subtitle }) => {
                   </button>
                 );
               })}
+              {tags.length > 9 && (
+                <button
+                  onClick={() => setShowAllTags(v => !v)}
+                  className="btn"
+                  style={{ padding: '0.5rem 1.2rem', borderRadius: '25px', fontSize: '0.85rem', border: '1px dashed var(--color-border)', background: 'transparent', color: 'var(--color-text-muted)' }}
+                >
+                  {showAllTags ? '접기' : `기술 태그 더보기 (+${tags.length - 9})`}
+                </button>
+              )}
             </div>
           </div>
         )}

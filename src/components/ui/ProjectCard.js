@@ -19,7 +19,7 @@ const getTechCategoryMeta = (project) => {
   if ((techs.includes('react') || techs.includes('vue')) && (techs.includes('spring') || techs.includes('node') || techs.includes('fastapi') || techs.includes('pwa'))) {
     return {
       icon: <FaLaptopCode />,
-      label: '풀스택 웹 서비스 (React + Spring Boot)',
+      label: '풀스택 웹 서비스',
       tag: '풀스택·웹서비스'
     };
   }

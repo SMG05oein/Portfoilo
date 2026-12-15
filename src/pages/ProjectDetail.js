@@ -78,6 +78,7 @@ const ProjectDetail = () => {
 
               <hr style={{ borderColor: 'var(--color-border)', margin: '2rem 0' }} />
 
+              <h4 style={{ color: 'var(--color-primary)', marginBottom: '1rem', fontWeight: '700' }}>핵심 구현 및 기술적 판단</h4>
               <div style={{ background: 'var(--color-bg-alt)', padding: '1.5rem', borderRadius: '8px', borderLeft: '4px solid var(--color-secondary)' }}>
                 <p style={{ color: 'var(--color-text-main)', lineHeight: '1.8', fontSize: '1.05rem', margin: 0, wordBreak: 'keep-all', overflowWrap: 'break-word' }}>{project.detailedAnalysis.techDetails}</p>
               </div>

@@ -66,16 +66,16 @@ const About = () => {
                 <div className="mb-3">
                   <h5 style={{ color: 'var(--color-primary)', fontWeight: '600' }}><FaBolt className="me-2" style={{ verticalAlign: 'text-bottom' }} />풀스택 설계 및 배포 운영 (Fullstack Delivery)</h5>
                   <p style={{ color: 'var(--color-text-main)', fontSize: '1rem', fontWeight: '500' }}>
-                    React 19와 최신 상태관리, Spring Boot 4 기반의 RESTful API 아키텍처, MySQL/Redis를 주력으로 구축하며, OCI 단일 서버 환경에서 Front·API·DB 통합 배포 및 무중단 운영, 보안(JWT/AES)을 직접 다룹니다.
+                    React 19와 최신 상태관리, Spring Boot 4 기반의 RESTful API 아키텍처, MySQL/Redis를 주력으로 구축하며, OCI 서버에서 Front·API·DB를 GitHub Actions로 배포·운영하며, 보안(JWT/AES)을 직접 다룹니다.
                   </p>
                   <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem' }}>
-                    실무 외주 현장에서는 PHP(CodeIgniter) 기반의 레거시 및 커스텀 비즈니스 로직을 빠르게 파악해 고객사 요구사항을 안정적으로 실체화하고 있습니다.
+                    실무 외주 현장에서는 PHP 기반의 레거시 및 커스텀 비즈니스 로직을 빠르게 파악해 고객사 요구사항을 안정적으로 실체화하고 있습니다.
                   </p>
                 </div>
                 <div className="mb-3">
                   <h5 style={{ color: 'var(--color-secondary)', fontWeight: '600' }}><FaBullseye className="me-2" style={{ verticalAlign: 'text-bottom' }} />현장 중심의 문제 정의 (Field Problem Solving)</h5>
                   <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem' }}>
-                    '내가 일하는 매장의 비효율'에서 출발하여 완성한 '노란돼지 근무관리'처럼, 사용자 현장의 진짜 불편함을 기술로 해결하고 실제 필드에 도입해 가치를 검증하는 것에 가장 큰 즐거움을 느낍니다.
+                    '내가 일하는 매장의 비효율'에서 출발하여 완성한 '사키트 근무관리'처럼, 사용자 현장의 진짜 불편함을 기술로 해결하고 실제 필드에 도입해 가치를 검증하는 것에 가장 큰 즐거움을 느낍니다.
                   </p>
                 </div>
               </div>

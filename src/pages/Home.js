@@ -16,7 +16,7 @@ import {
 import './Home.css';
 
 const Home = () => {
-  // 대표 프로젝트 선정 (노란돼지, 꿀비, 멍멍케어, 쿠키어학원)
+  // 대표 프로젝트 선정 (사키트, 꿀비, 멍멍케어, 쿠키어학원)
   const featuredProjects = projects.filter(p => [10, 1, 2, 3].includes(p.id));
 
   const careerTimeline = [
@@ -28,15 +28,21 @@ const Home = () => {
     },
     {
       period: '2026.07 ~',
-      role: '노란돼지 근무·급여 관리 시스템 구축 & 현장 도입',
+      role: '사키트 근무·급여 관리 서비스 구축 & 운영',
       org: '자체 기획 / 현장 도입 프로젝트',
-      desc: 'React 19 + Spring Boot 풀스택, PWA, OCI에 Front·API·DB 통합 배포/운영'
+      desc: 'React 19 + Spring Boot 풀스택, 멀티테넌트, PWA, OCI에 Front·API·DB 통합 배포/운영'
     },
     {
       period: '2026.04 ~ 2026.07',
       role: '엣지 CCTV 이상행동 탐지 시스템 개발',
       org: '외주 개발 (팀 azure-B)',
       desc: 'Jetson Orin Nano 기반 YOLOv8 + ST-GCN 멀티 모델 실시간 경량화 파이프라인 개발'
+    },
+    {
+      period: '2026.10 ~ 2026.12',
+      role: '교통약자 보행경로 안전 서비스 · 손목 진동 보행 보조 시스템',
+      org: '교내 팀 프로젝트 / 캡스톤',
+      desc: 'React·FastAPI·로컬 LLM(Ollama) 웹 서비스와 YOLO·Jetson·Raspberry Pi 기반 엣지 보조 장치 개발'
     },
     {
       period: '2024.03 ~ 재학 중',
@@ -68,10 +74,15 @@ const Home = () => {
               <p className="bio">{personalInfo.bio}</p>
 
               <div className="hero-actions">
-                <a href="#featured-projects" className="btn-primary btn-lg hero-cta">
+                {/* HashRouter라 href="#id"는 라우트를 바꿔버리므로 직접 스크롤 */}
+                <button
+                  type="button"
+                  className="btn-primary btn-lg hero-cta"
+                  onClick={() => document.getElementById('featured-projects')?.scrollIntoView({ behavior: 'smooth' })}
+                >
                   <span>대표 프로젝트 보기</span>
                   <FaArrowRight className="ms-2" />
-                </a>
+                </button>
                 <Link to="/about" className="btn-secondary btn-lg hero-sub-cta">
                   상세 이력 & 기술 스택
                 </Link>
@@ -104,8 +115,8 @@ const Home = () => {
 
               <div className="dock-stats-grid">
                 <div className="dock-stat-box">
-                  <span className="stat-number">{projects.length}+</span>
-                  <span className="stat-label">완료 프로젝트</span>
+                  <span className="stat-number">{projects.length}</span>
+                  <span className="stat-label">프로젝트</span>
                 </div>
                 <div className="dock-stat-box">
                   <span className="stat-number">2+년</span>
@@ -113,14 +124,14 @@ const Home = () => {
                 </div>
                 <div className="dock-stat-box">
                   <span className="stat-number">{awards.length}건</span>
-                  <span className="stat-label">교내외 수상</span>
+                  <span className="stat-label">교내 수상</span>
                 </div>
               </div>
 
               <div className="dock-highlights">
                 <div className="dock-highlight-item">
                   <FaCheckCircle className="text-success me-2 mt-1 flex-shrink-0" />
-                  <span>현장 문제 직접 정의 및 실무 도입 경험 (노란돼지)</span>
+                  <span>현장 문제 직접 정의 및 실무 도입 경험 (사키트)</span>
                 </div>
                 <div className="dock-highlight-item">
                   <FaCheckCircle className="text-success me-2 mt-1 flex-shrink-0" />

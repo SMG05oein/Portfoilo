@@ -3,11 +3,11 @@ export const personalInfo = {
   role: "풀스택 엔지니어 & 현장 문제 해결",
   subRole: "백석대학교 컴퓨터공학부 소프트웨어학 전공",
   headline: "문제를 발견하면 기술의 경계 없이 직접 만들어 검증하고 배포합니다.",
-  bio: "현장의 불편함을 직시하고, React·Spring Boot 풀스택 아키텍처와 AI/하드웨어 연동을 통해 실질적인 솔루션을 만듭니다. 실제 근무 환경의 비효율을 해결한 '노란돼지' 근무관리 웹앱 현장 도입부터 엠씨네 실무 외주 개발까지, 기획·설계·구현·배포·운영 전 주기를 주도적으로 이끌어왔습니다.",
+  bio: "현장의 불편함을 직시하고, React·Spring Boot 풀스택 아키텍처와 AI/하드웨어 연동을 통해 실질적인 솔루션을 만듭니다. 실제 근무 환경의 비효율을 해결한 '사키트' 근무관리 서비스의 매장 도입·운영부터 엠씨네 실무 외주 개발까지, 기획·설계·구현·배포·운영 전 주기를 주도적으로 이끌어왔습니다.",
   email: "SMG05eoin@gmail.com",
   github: "https://github.com/SMG05oein",
   highlights: [
-    { title: "현장 도입 & 서비스 운영", desc: "실제 매장 도입 및 PWA/리눅스 서버 운영 (노란돼지)" },
+    { title: "현장 도입 & 서비스 운영", desc: "실제 매장 도입 및 멀티테넌트 서비스·PWA·리눅스 서버 운영 (사키트)" },
     { title: "실무 외주 & 비즈니스 로직", desc: "엠씨네 실무 외주 개발 및 현업 고객사 요구사항 반영" },
     { title: "기술 확장성 & 융합 역량", desc: "웹 풀스택, 엣지 AI(Jetson/YOLO), 임베디드 및 자동화 구현" }
   ]
@@ -23,9 +23,9 @@ export const skills = {
   ],
   backend: [
     { name: "Spring Boot", level: 80 },
-    { name: "Python (FastAPI / Flask)", level: 85 },
+    { name: "Python (FastAPI)", level: 85 },
     { name: "Node.js / Express", level: 75 },
-    { name: "PHP (CodeIgniter)", level: 75 }
+    { name: "PHP", level: 75 }
   ],
   database: [
     { name: "MySQL / MariaDB", level: 85 },
@@ -33,8 +33,8 @@ export const skills = {
     { name: "Redis / SSH Tunneling", level: 75 }
   ],
   ai_hardware: [
-    { name: "LLM (Ollama / LangChain)", level: 70 },
-    { name: "Computer Vision (OpenCV / TensorFlow)", level: 70 },
+    { name: "LLM (Ollama)", level: 70 },
+    { name: "Computer Vision (YOLO / OpenCV / PyTorch)", level: 70 },
     { name: "Raspberry Pi / Arduino / C", level: 85 },
     { name: "Automation (DrissionPage / pywinauto)", level: 90 }
   ]
@@ -75,23 +75,57 @@ export const certifications = [
 
 export const projects = [
   {
-    id: 10,
-    category: "extracurricular",
-    title: "노란돼지: 출퇴근·근무·급여 관리 시스템",
-    period: "2026.07 ~",
-    description: "구글 폼·엑셀·파일로 흩어져 있던 출퇴근과 근태를 대체하기 위해, 아르바이트 현장에서 직접 만들어 도입한 근무관리 웹앱입니다. 직원은 자신의 근무 기록을 바로 확인하고, 관리자는 주간 배치·급여·근무지를 한곳에서 다룹니다.",
-    image: "/images/noran_attendance.png",
-    technologies: ["React 19", "Vite", "Zustand", "Bootstrap", "Spring Boot", "Java 21", "Spring Security / JWT", "MySQL", "PWA", "OCI", "Linux"],
-    badge: "현장 도입",
+    id: 11,
+    category: "in-school",
+    title: "교통약자 보행경로 안전 서비스 (천안 신부동·두정동)",
+    period: "2026.10 ~ 2026.12",
+    description: "보호자가 어린이·어르신 등 교통약자의 보행 경로가 안전한지 미리 확인하는 웹 서비스입니다. 공공데이터 기반으로 경로 주변 위험 구역을 표시하고, 파인튜닝한 로컬 LLM이 지점별 유의점을 안내합니다. 점수는 AI가 아닌 체크리스트 기준으로 산정합니다.",
+    technologies: ["React 19", "Vite", "FastAPI", "Ollama", "Kakao Map / Leaflet", "OSRM", "Docker Compose"],
+    badge: "팀 프로젝트",
     badgeType: "secondary",
-    role: "풀스택 개발 (기획·프론트엔드·백엔드)",
+    role: "팀 프로젝트 참여 (경로 탐색 로직, AI 유의점 검증, 배포)",
     links: [
-      { name: "서비스", url: "https://dwaeji.xyz" }
+      { name: "GitHub", url: "https://github.com/SMG05oein/swe" }
     ],
     detailedAnalysis: {
-      background: "노란돼지의 출퇴근과 근태는 구글 폼, 엑셀, 파일 시스템에 나뉘어 관리되고 있었습니다. 아르바이트로 일하면서 근무를 기록해도 구글 폼 설문 결과에는 접근할 수 없어, 내가 기록을 남겼는지조차 확인할 수 없었습니다. 그 불편에서 직원이 자신의 근무를 직접 조회하고 신청부터 기록까지 한곳에서 이어지는 시스템을 만들어야겠다고 생각했습니다. 도입을 위해 팀장님과 상의한 뒤, 직원 화면만이 아니라 주간 배치·직원·근무 기록·급여·근무지를 다루는 관리자 기능까지 함께 넣었습니다.",
-      architecture: "프론트엔드는 React 19, Vite, Zustand, Axios로 구성했습니다. 초기에는 Netlify 등 외부 호스팅을 검토·사용했으나, 이후 Oracle Cloud(OCI)로 이전하여 현재는 동일 OCI 서버에 프론트엔드·Spring Boot 4 / Java 21 API·MySQL을 함께 운영합니다. JWT 무상태 인증으로 직원과 관리자 권한을 나눕니다. 직원은 월간 캘린더·근무 기록·근무 신청·마이페이지를, 관리자는 주간 배치·직원·기록·급여·근무지 화면을 사용합니다. 홈 화면에 추가할 수 있는 PWA로도 동작합니다.",
-      techDetails: "계좌번호(user_account_number)는 AES로 암호화하여 저장하고(전화번호·생년월일·이메일은 평문 관리), Apache POI를 통해 근무 기록과 급여 엑셀 대조 및 다운로드를 자동화했습니다. 인증은 보안을 위해 JWT Access 토큰 유효시간을 20분으로 제한하고 Refresh Rotation을 적용했으며, API 429(요청 과다) 발생 시 자동 로그아웃되지 않도록 예외 처리하여 네트워크 불안정 시의 사용자 경험을 보호했습니다. 또한 매장 운영 룰을 반영해 피크타임(16:00~20:00) 기준 오픈/마감조 자동 판별 로직을 설계했습니다. 운영용 개발자 대시보드에서는 IP 허용 목록, 메일 OTP, 트래픽 조회, 점검 모드, 테스트 서버 배포(deploy-test.sh)를 다루며, 운영 배포·재기동은 OCI 서버 SSH에서 직접 수행합니다."
+      background: "어린이·어르신의 보행 사고 위험을 보호자가 사전에 확인할 수단이 마땅치 않다는 문제에서 출발했습니다. 도로교통공단·공공데이터포털의 사고다발지역과 보호구역 데이터를 경로와 겹쳐 보여주는 서비스를 목표로 했습니다.",
+      architecture: "React 19 + Vite 프론트엔드가 공공데이터와 OSRM 보행 경로, Nominatim 장소 검색을 조합하고, FastAPI 백엔드가 Ollama의 파인튜닝 모델(cheonan-safety)로 위험 지점 유의점을 생성합니다. 카카오맵 키가 없으면 Leaflet·OpenStreetMap으로 대체하며, 백엔드와 Ollama는 Docker Compose로 구성했습니다.",
+      techDetails: "경로선을 구간별로 색칠(사고다발지역 빨강, 점검 미달 보호구역 노랑)하고 위험 회피 대체 경로를 비교할 수 있게 했습니다. AI는 유의점 문장만 생성하고 점수에는 관여하지 않으며, 입력 데이터와 모순되는 문장이 나오지 않도록 프롬프트와 출력 검증을 보강했습니다. 데이터가 없는 항목은 감점하지 않고 '정보 없음'으로 표시하며, 공공데이터 장애 시 샘플 데이터로 서비스를 이어갑니다. 모바일에서는 패널이 하단 시트로 바뀌고, 어르신 모드는 글자를 키웁니다."
+    }
+  },
+  {
+    id: 12,
+    category: "in-school",
+    title: "손목 진동 기반 보행 보조 시스템",
+    period: "2026.11 ~ 2026.12",
+    description: "카메라로 전방 장애물을 YOLO로 감지하고, 손목에 착용한 진동 모듈로 시각장애인·보행 약자에게 위험을 알리는 엣지 시스템입니다. Jetson이 추론하고 Raspberry Pi가 REST 경보를 받아 진동을 구동합니다.",
+    technologies: ["Python", "YOLO (Ultralytics)", "OpenCV", "FastAPI", "Jetson", "Raspberry Pi", "gpiozero"],
+    badge: "캡스톤 프로젝트",
+    badgeType: "secondary",
+    role: "전체 개발 (엣지 추론, 백엔드, 대시보드)",
+    links: [
+      { name: "GitHub", url: "https://github.com/SMG05oein/CapStone" }
+    ],
+    detailedAnalysis: {
+      background: "시각장애인과 보행 약자는 전방 장애물을 소리에 의존해 인지하는 경우가 많습니다. 소리 대신 손목 진동으로 위험을 전달해 주변 소음과 무관하게 알리는 것을 목표로 했습니다.",
+      architecture: "엣지(Jetson)가 카메라 영상을 YOLO로 추론하고, 감지 상태가 바뀔 때 FastAPI 백엔드(Raspberry Pi)로 POST /api/v1/alerts 경보를 보냅니다. 백엔드는 워치독으로 상태와 타임아웃을 검증한 뒤 GPIO로 진동 모터를 구동합니다.",
+      techDetails: "장애물 추적 중이거나 점자블록 방향 안내가 있을 때 진동 패턴을 다르게 주고, 감지가 끊기면 진동을 종료하도록 했습니다. Pi 카메라를 640x480 MJPG 30fps로 스트리밍하고 재연결 시 자동 복구하며, 영상 업로드를 감지 루프와 분리해 추론이 지연되지 않게 했습니다. 감지 현황과 카메라 화면을 보는 대시보드와 부저 토글 기능도 구현했습니다."
+    }
+  },
+  {
+    id: 10,
+    category: "extracurricular",
+    title: "사키트: 매장용 출퇴근·근무·급여 관리 서비스",
+    period: "2026.07 ~",
+    description: "구글 폼·엑셀·파일로 흩어져 있던 출퇴근과 근태를 대체하기 위해 아르바이트 현장에서 직접 만들어 도입한 근무관리 웹앱을, 여러 매장이 가입해 쓸 수 있는 서비스로 확장해 운영하고 있습니다. 직원은 자신의 근무 기록을 바로 확인하고, 관리자는 주간 배치·급여·근무지를 한곳에서 다룹니다.",
+    technologies: ["React 19", "Vite", "Zustand", "Bootstrap", "Spring Boot 4", "Java 21", "Spring Security / JWT", "MySQL", "Redis", "멀티테넌트", "PWA", "GitHub Actions", "OCI", "Linux"],
+    badge: "서비스 운영 중",
+    badgeType: "secondary",
+    role: "풀스택 개발 (기획·프론트엔드·백엔드·배포)",
+    detailedAnalysis: {
+      background: "아르바이트로 일하던 매장은 출퇴근과 근태를 구글 폼, 엑셀, 파일 시스템에 나눠 관리했습니다. 근무를 기록해도 구글 폼 설문 결과에는 접근할 수 없어, 내가 기록을 남겼는지조차 확인할 수 없었습니다. 그 불편에서 직원이 자신의 근무를 직접 조회하고 신청부터 기록까지 한곳에서 이어지는 시스템을 만들게 됐고, 팀장님과 상의해 매장에 도입했습니다. 직원 화면만이 아니라 주간 배치·직원·근무 기록·급여·근무지를 다루는 관리자 기능까지 함께 넣었고, 이후 한 매장용 앱을 여러 매장이 쓸 수 있는 서비스 '사키트'로 확장했습니다.",
+      architecture: "프론트엔드는 React 19, Vite, Zustand, Axios로 구성했습니다. 직원은 월간 캘린더·근무 기록·근무 신청·마이페이지를, 관리자는 주간 배치·직원·기록·급여·근무지 화면을 사용하며 PWA로 홈 화면에 설치할 수 있습니다. 서비스는 소개 랜딩, 매장 개설 대시보드, 매장별 근무 앱, 운영 콘솔로 나뉩니다. 하나의 Spring Boot 4 / Java 21 API가 요청의 호스트(서브도메인)로 매장(조직)을 구분하는 멀티테넌트 구조이고, 가입한 계정은 조직 1개와 매장(최대 3곳)을 만들어 브랜드 테마를 적용할 수 있습니다. 초기에는 Netlify 등 외부 호스팅을 검토·사용했으나 Oracle Cloud(OCI)로 이전해 프론트엔드·API·MySQL을 함께 운영합니다.",
+      techDetails: "계좌번호는 AES로 암호화하여 저장하고, Apache POI로 근무 기록과 급여 엑셀 대조·다운로드를 자동화했습니다. 인증은 JWT Access 토큰 유효시간을 20분으로 제한하고 Refresh 토큰을 회전(Rotation)시키며, API 429(요청 과다)나 일시적 통신 장애에서는 토큰을 유지해 자동 로그아웃되지 않도록 예외 처리했습니다. 매장 운영 룰을 코드로 옮겨 평일 16:00, 주말·공휴일 10:00 기준으로 오픈 근무를 판별하고, Web Push로 신청 마감 임박 알림을 보냅니다. 운영 콘솔(Dev)은 메인 서비스와 프로세스를 분리해 업무 API가 내려가도 동작하도록 했고, IP 허용 목록·메일 OTP·접속 로그·점검 모드를 다룹니다. GitHub Actions로 CI(테스트·빌드)와 테스트/운영 서버 배포를 자동화했습니다. 플랫폼 가입은 이메일 인증 코드·비밀번호 재설정·문의 접수를 지원하고, 쿠키 기반 JWT와 Origin 검증으로 변경 요청을 보호합니다. 스키마는 마이그레이션 스크립트(V1~V12)로 버전 관리하며 개인정보 접근 로그를 남깁니다."
     }
   },
   {
@@ -122,7 +156,7 @@ export const projects = [
     description: "반려견을 위한 AI 건강 케어 및 정보 공유 플랫폼. EXAONE 3.5 모델 기반의 AI 수의사 상담, 음성 인터페이스(STT/TTS), 커뮤니티 및 병원 검색 기능을 제공합니다.",
     image: "/images/pet_care_app.png",
     technologies: ["React", "Node.js", "FastAPI", "MySQL", "Ollama (EXAONE 3.5)", "Whisper STT", "Docker"],
-    badge: "장려상 (팀 서사이)",
+    badge: "교내 경진대회 장려상",
     badgeType: "accent",
     role: "백엔드 개발 총괄 및 프론트엔드 서포트",
     links: [
@@ -177,7 +211,7 @@ export const projects = [
     category: "extracurricular",
     title: "(주) 쿠첸 네이버 카페 크롤러 및 관리 GUI 툴 개발",
     period: "2026.03 ~ 2026.04",
-    description: "엠씨네 실무 외주 프로젝트. 타겟 카페 데이터 추출 및 분석을 위한 고성능 파이썬 크롤러와 비개발자를 위한 관리자용 GUI 대시보드 개발. (추후 배포 웹사이트 개설 예정)",
+    description: "엠씨네 실무 외주 프로젝트. 타겟 카페 데이터 추출 및 분석을 위한 고성능 파이썬 크롤러와 비개발자를 위한 관리자용 GUI 대시보드 개발.",
     image: "/images/web_crawler_tool.png",
     technologies: ["Python", "DrissionPage", "CustomTkinter", "MySQL", "SSH Tunneling"],
     badge: "외주 개발",
